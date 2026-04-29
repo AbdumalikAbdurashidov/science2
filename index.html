@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature's Legacy - Endangered & Extinct Animals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #10b981;
+            --secondary: #059669;
+            --accent: #fbbf24;
+            --dark: #0f172a;
+            --light: #f1f5f9;
+            --danger: #ef4444;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            background-attachment: fixed;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-bottom: 2px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.5));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            position: relative;
+        }
+
+        .nav-links button:hover {
+            color: #fbbf24;
+            background: rgba(16, 185, 129, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-links button.active {
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        main {
+            margin-top: 4rem;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+            min-height: calc(100vh - 4rem);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== HOME PAGE ===== */
+        .home-page {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-page::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .home-page::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .home-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .home-content h1 {
+            font-size: 4.5rem;
+            background: linear-gradient(135deg, #10b981, #06b6d4, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            text-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .home-content > p {
+            font-size: 1.4rem;
+            color: #cbd5e1;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .category-card:nth-child(1) { animation-delay: 0.3s; }
+        .category-card:nth-child(2) { animation-delay: 0.4s; }
+        .category-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            transition: all 0.6s ease;
+        }
+
+        .category-card:hover::before {
+            top: -20%;
+            right: -20%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(16, 185, 129, 0.6);
+            box-shadow: 0 20px 60px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2));
+        }
+
+        .category-card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .category-card h3 {
+            font-size: 1.8rem;
+            margin: 1rem 0 0.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .category-card p {
+            color: #a7f3d0;
+            margin: 0.5rem 0;
+            position: relative;
+            z-index: 10;
+            font-size: 1rem;
+        }
+
+        /* ===== ANIMAL PAGES ===== */
+        .animal-page {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            padding: 3rem 2rem;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            color: white;
+        }
+
+        .page-header h2 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            font-weight: 900;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+        }
+
+        .animals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .animal-card {
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
+            border: 2px solid rgba(16, 185, 129, 0.2);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .animal-card:hover {
+            transform: translateY(-20px);
+            border-color: rgba(16, 185, 129, 0.6);
+            box-shadow: 0 25px 50px rgba(16, 185, 129, 0.3), 0 0 0 1px rgba(16, 185, 129, 0.2);
+        }
+
+        .animal-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .animal-card:hover .animal-image {
+            transform: scale(1.1);
+            filter: brightness(1.1);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(6, 182, 212, 0.3));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .animal-card:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .animal-card-body {
+            padding: 2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .animal-name {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .status-badge.endangered {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        }
+
+        .status-badge.extinct {
+            background: linear-gradient(135deg, #6b7280, #9ca3af);
+        }
+
+        .animal-description {
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .animal-info {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 1rem;
+            margin: 0.8rem 0;
+            color: #a7f3d0;
+            font-size: 0.9rem;
+        }
+
+        .info-label {
+            font-weight: 900;
+            min-width: 90px;
+            color: #10b981;
+        }
+
+        .view-button {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(16, 185, 129, 0.5);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2));
+            color: #a7f3d0;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 1rem;
+            border-radius: 1rem;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .view-button:hover {
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        /* ===== DETAIL PAGE ===== */
+        .detail-page {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            padding: 3rem 2rem;
+            min-height: 100vh;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.6);
+            transform: translateX(-5px);
+        }
+
+        .detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .detail-hero {
+            border-radius: 2rem;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            border: 2px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .detail-hero-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .detail-hero-content {
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+            border-top: 2px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .detail-hero-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .detail-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .detail-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.4s ease;
+            color: white;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(16, 185, 129, 0.6);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.2);
+        }
+
+        .detail-card h3 {
+            color: #a7f3d0;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .detail-section {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(6, 182, 212, 0.05));
+            border: 2px solid rgba(16, 185, 129, 0.2);
+            padding: 2.5rem;
+            border-radius: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .detail-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+
+        .detail-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .detail-section li {
+            margin: 1rem 0;
+            padding-left: 2.5rem;
+            position: relative;
+            line-height: 1.8;
+            color: #cbd5e1;
+            transition: all 0.3s ease;
+        }
+
+        .detail-section li:hover {
+            color: #a7f3d0;
+            padding-left: 3rem;
+        }
+
+        .detail-section li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: 900;
+            font-size: 1.3rem;
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(16, 185, 129, 0.2));
+            border-left: 4px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            color: #a7f3d0;
+            line-height: 1.8;
+            transition: all 0.3s ease;
+        }
+
+        .fact-box:hover {
+            border-left-color: #06b6d4;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.3), rgba(16, 185, 129, 0.3));
+            transform: translateX(10px);
+        }
+
+        /* ===== ABOUT PAGE ===== */
+        .about-page {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            padding: 3rem 2rem;
+            min-height: 100vh;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-content h2 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            font-weight: 900;
+        }
+
+        .about-section {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            padding: 2.5rem;
+            border-radius: 2rem;
+            margin: 2rem 0;
+            color: white;
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .about-section:hover {
+            border-color: rgba(16, 185, 129, 0.6);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.2);
+        }
+
+        .about-section h3 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+        }
+
+        .about-section p,
+        .about-section li {
+            margin: 1rem 0;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        .about-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .about-section li {
+            padding-left: 2.5rem;
+            position: relative;
+        }
+
+        .about-section li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border-top: 2px solid rgba(16, 185, 129, 0.3);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: #cbd5e1;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin: 0.8rem 0;
+            font-size: 1.05rem;
+        }
+
+        footer p:first-child {
+            font-weight: 900;
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== LOADING ===== */
+        .loading {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2), rgba(16, 185, 129, 0.2));
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 0.5rem;
+            }
+
+            .nav-links button {
+                font-size: 0.85rem;
+                padding: 0.3rem 0.6rem;
+            }
+
+            .home-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .category-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .animals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h2 {
+                font-size: 2rem;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo" onclick="showPage('home')">
+                <i class="fas fa-leaf"></i> Nature's Legacy
+            </div>
+            <ul class="nav-links">
+                <li><button class="nav-btn active" onclick="showPage('home')">Home</button></li>
+                <li><button class="nav-btn" onclick="showPage('critical')">Critical</button></li>
+                <li><button class="nav-btn" onclick="showPage('endangered')">Endangered</button></li>
+                <li><button class="nav-btn" onclick="showPage('extinct')">Extinct</button></li>
+                <li><button class="nav-btn" onclick="showPage('about')">About</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- HOME PAGE -->
+        <div id="home-page" class="page active home-page">
+            <div class="home-content">
+                <h1>🌍 Nature's Legacy</h1>
+                <p>Discover the world's most endangered and extinct animals. Learn their stories, understand the threats, and join the mission to protect our planet's biodiversity.</p>
+                <div class="category-cards">
+                    <div class="category-card" onclick="showPage('critical')">
+                        <div class="category-card-icon">🚨</div>
+                        <h3>Critically Endangered</h3>
+                        <p>On the brink of extinction</p>
+                    </div>
+                    <div class="category-card" onclick="showPage('endangered')">
+                        <div class="category-card-icon">❤️</div>
+                        <h3>Endangered</h3>
+                        <p>Species at serious risk</p>
+                    </div>
+                    <div class="category-card" onclick="showPage('extinct')">
+                        <div class="category-card-icon">⏰</div>
+                        <h3>Extinct</h3>
+                        <p>Lost forever to history</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CRITICAL PAGE -->
+        <div id="critical-page" class="page animal-page">
+            <div class="page-header">
+                <h2>Critically Endangered</h2>
+                <p>These species are on the edge of extinction. Click any button to see full details.</p>
+            </div>
+            <div class="animals-grid" id="critical-animals"></div>
+        </div>
+
+        <!-- ENDANGERED PAGE -->
+        <div id="endangered-page" class="page animal-page">
+            <div class="page-header">
+                <h2>Endangered Species</h2>
+                <p>These animals face serious risk. Click any button to explore their story.</p>
+            </div>
+            <div class="animals-grid" id="endangered-animals"></div>
+        </div>
+
+        <!-- EXTINCT PAGE -->
+        <div id="extinct-page" class="page animal-page">
+            <div class="page-header">
+                <h2>Extinct Species</h2>
+                <p>These animals vanished forever. Click to learn their stories and why they matter.</p>
+            </div>
+            <div class="animals-grid" id="extinct-animals"></div>
+        </div>
+
+        <!-- DETAIL PAGE -->
+        <div id="detail-page" class="page detail-page hidden">
+            <div class="detail-container">
+                <button class="back-button" onclick="goBack()"><i class="fas fa-arrow-left"></i> Back to List</button>
+                <div id="detail-content"></div>
+            </div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about-page" class="page about-page">
+            <div class="about-content">
+                <h2>About This Project</h2>
+
+                <div class="about-section">
+                    <h3><i class="fas fa-target"></i> Our Mission</h3>
+                    <p>"Nature's Legacy" raises awareness about endangered and extinct species worldwide. By sharing their stories, we inspire action for conservation.</p>
+                </div>
+
+                <div class="about-section">
+                    <h3><i class="fas fa-heart"></i> Why This Matters</h3>
+                    <p>Biodiversity is essential for planetary health. When species go extinct, ecosystems collapse. Current extinction rates are 1,000 times higher than natural background rates.</p>
+                </div>
+
+                <div class="about-section">
+                    <h3><i class="fas fa-hands-helping"></i> How You Can Help</h3>
+                    <ul>
+                        <li>Support conservation organizations</li>
+                        <li>Reduce your ecological footprint</li>
+                        <li>Share knowledge with others</li>
+                        <li>Advocate for protection laws</li>
+                        <li>Support habitat restoration</li>
+                    </ul>
+                </div>
+
+                <div class="about-section">
+                    <h3><i class="fas fa-globe"></i> Featured Organizations</h3>
+                    <ul>
+                        <li>🌍 <strong>World Wildlife Fund (WWF)</strong> - Leading conservation efforts</li>
+                        <li>🦁 <strong>IUCN</strong> - Tracks species status globally</li>
+                        <li>🌿 <strong>Conservation International</strong> - Protects ecosystems</li>
+                        <li>🦢 <strong>BirdLife International</strong> - Bird conservation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 Nature's Legacy | Dedicated to conservation and awareness</p>
+        <p>Every species lost diminishes our world. Let's protect what remains.</p>
+    </footer>
+
+    <script>
+        // Real image URLs for animals (using high-quality sources)
+        const animalImages = {
+            'vaquita': 'https://images.unsplash.com/photo-1567270671170-fdc10a5bf831?auto=format&fit=crop&w=800&q=80',
+            'javan-rhino': 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80',
+            'kakapo': 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=80',
+            'north-atlantic-right-whale': 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=800&q=80',
+            'giant-panda': 'https://images.unsplash.com/photo-1564760055-f98bbf19a957?auto=format&fit=crop&w=800&q=80',
+            'snow-leopard': 'https://images.unsplash.com/photo-1618826411640-d6df44dd3f7a?auto=format&fit=crop&w=800&q=80',
+            'african-elephant': 'https://images.unsplash.com/photo-1564349050-5e54a7d8a02f?auto=format&fit=crop&w=800&q=80',
+            'sumatran-orangutan': 'https://images.unsplash.com/photo-1535241749838-299b01e41004?auto=format&fit=crop&w=800&q=80',
+            'hawksbill-sea-turtle': 'https://images.unsplash.com/photo-1583511655857-d19db992cb74?auto=format&fit=crop&w=800&q=80',
+            'amur-leopard': 'https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?auto=format&fit=crop&w=800&q=80',
+            'bengal-tiger': 'https://images.unsplash.com/photo-1602491453631-e2a5ad90b131?auto=format&fit=crop&w=800&q=80',
+            'dodo': 'https://images.unsplash.com/photo-1544923408-75c6da4e5f23?auto=format&fit=crop&w=800&q=80',
+            'passenger-pigeon': 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=80',
+            'thylacine': 'https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?auto=format&fit=crop&w=800&q=80',
+            'quagga': 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80',
+            'pinta-tortoise': 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=800&q=80',
+            'baiji-dolphin': 'https://images.unsplash.com/photo-1511178451397-e6b96e737270?auto=format&fit=crop&w=800&q=80'
+        };
+
+        // Animal Data
+        const animals = {
+            critical: [
+                {
+                    id: 'vaquita',
+                    name: 'Vaquita',
+                    emoji: '🐋',
+                    status: 'CRITICALLY ENDANGERED',
+                    location: 'Mexico - Gulf of California',
+                    population: '~10 individuals',
+                    threat: 'Illegal gillnets',
+                    conservation: 'International protection',
+                    description: 'The rarest marine mammal on Earth, with fewer than 10 individuals remaining.',
+                    detailed: 'With fewer than 10 individuals remaining, the vaquita is on the brink of extinction. These shy porpoises face threats from illegal fishing nets used to catch totoaba fish.',
+                    threats: ['Illegal gillnets for shark fishing', 'Accidental entanglement', 'Low reproduction rate', 'Habitat degradation', 'Black market trade'],
+                    conservation_efforts: ['Mexican protection zones', 'International fishing bans', 'Drone surveillance', 'Community education', 'Gillnet buyback programs'],
+                    facts: ['Smallest cetacean species', 'Dark eye rings make them look like smiling', 'Only 4 stuffed specimens in museums', 'Found only in Gulf of California', 'Cannot survive in captivity'],
+                    help: ['Support anti-wildlife trade organizations', 'Avoid totoaba products', 'Donate to conservation', 'Spread awareness', 'Support Mexican environmental policy']
+                },
+                {
+                    id: 'javan-rhino',
+                    name: 'Javan Rhino',
+                    emoji: '🦏',
+                    status: 'CRITICALLY ENDANGERED',
+                    location: 'Indonesia - Ujung Kulon',
+                    population: '~75 individuals',
+                    threat: 'Poaching for horns',
+                    conservation: 'Protected parks & patrols',
+                    description: 'Rarer than giant pandas, living in only one location on Earth.',
+                    detailed: 'Only about 75 remain in Ujung Kulon National Park. Males have a single horn hunted for traditional medicine despite being chemically identical to fingernails.',
+                    threats: ['Poaching for horns', 'Habitat loss', 'Only one population', 'Low birth rate', 'Genetic bottleneck', 'Illegal hunting'],
+                    conservation_efforts: ['24-hour armed patrols', 'DNA monitoring', 'Habitat expansion', 'International cooperation', 'Camera traps', 'Community education'],
+                    facts: ['Skin looks like armor plating', 'Spend most time wallowing in mud', 'Only males have horns', 'Incredibly shy and solitary', 'Scientific name: Rhinoceros sondaicus'],
+                    help: ['Support international rhino horn trade bans', 'Educate about horn ineffectiveness', 'Donate to park protection', 'Refuse horn products', 'Support habitat protection']
+                },
+                {
+                    id: 'kakapo',
+                    name: 'Kakapo',
+                    emoji: '🦜',
+                    status: 'CRITICALLY ENDANGERED',
+                    location: 'New Zealand - Codfish Island',
+                    population: '~250 individuals',
+                    threat: 'Introduced predators',
+                    conservation: 'Intensive captive breeding',
+                    description: 'The world\'s only flightless parrot, known individually by name.',
+                    detailed: 'One of only a few flightless parrots. Every kakapo alive is tracked with a unique ID. These intelligent birds can live over 60 years.',
+                    threats: ['Introduced predators (rats, stoats, cats)', 'Habitat loss', 'Low reproductive rate', 'Limited genetic diversity', 'Disease vulnerability', 'Climate change'],
+                    conservation_efforts: ['Individual tracking for all birds', 'Captive breeding on predator-free islands', 'Intensive predator control', 'Radio tracking', 'Supplemental feeding', 'Veterinary care'],
+                    facts: ['Only completely flightless parrot', 'Heaviest parrot species', 'Each has its own Wikipedia page', 'Nocturnal with loud booming calls', 'Can live over 60 years'],
+                    help: ['Support NZ conservation organizations', 'Donate to recovery programs', 'Raise awareness about introduced species', 'Support predator control', 'Visit NZ protected areas']
+                },
+                {
+                    id: 'north-atlantic-right-whale',
+                    name: 'North Atlantic Right Whale',
+                    emoji: '🐳',
+                    status: 'CRITICALLY ENDANGERED',
+                    location: 'North Atlantic Ocean',
+                    population: '~340 individuals',
+                    threat: 'Ship strikes & entanglement',
+                    conservation: 'Shipping restrictions',
+                    description: 'One of the world\'s rarest whales, threatened by modern ocean hazards.',
+                    detailed: 'These massive creatures (55-60 feet long) were named "right whales" because they were the preferred hunting target. Now they face collisions and entanglement.',
+                    threats: ['Ship collisions', 'Fishing gear entanglement', 'Increased ship traffic', 'Ocean noise pollution', 'Climate change', 'Food source loss'],
+                    conservation_efforts: ['Designated shipping lanes', 'Speed restrictions', 'Fishing gear modifications', 'Marine protected areas', 'US-Canada cooperation', 'Whale detection systems'],
+                    facts: ['Called "right" whales because they float when killed', 'Unique markings identify individuals', 'Calves weigh 2,000 lbs at birth', 'Can live over 70 years', 'Filter feed on tiny copepods'],
+                    help: ['Support maritime speed reduction', 'Advocate for whale-safe fishing', 'Support whale monitoring organizations', 'Reduce plastic use', 'Spread awareness about threats']
+                }
+            ],
+            endangered: [
+                {
+                    id: 'giant-panda',
+                    name: 'Giant Panda',
+                    emoji: '🐼',
+                    status: 'VULNERABLE',
+                    location: 'China - Mountain Forests',
+                    population: '~1,864 in wild',
+                    threat: 'Habitat loss',
+                    conservation: 'Protected reserves',
+                    description: 'A conservation success story - brought back from the brink.',
+                    detailed: 'Once critically endangered, intensive Chinese protection has recovered this beloved species. In 2016, status improved from "Endangered" to "Vulnerable."',
+                    threats: ['Habitat fragmentation', 'Low birth rate', 'Poaching', 'Climate change', 'Human conflicts'],
+                    conservation_efforts: ['Protected reserve network', 'Habitat corridors', 'Captive breeding (600+)', 'Forest restoration', 'Panda diplomacy', 'Eco-tourism'],
+                    facts: ['Have "pseudo thumb" for gripping bamboo', 'Eat bamboo 99% of diet despite carnivore digestive system', 'Can eat 57 lbs bamboo per day', 'Only 0.3% of diet is digested', 'Distinctive coloring serves as camouflage'],
+                    help: ['Support habitat protection in China', 'Visit China for panda eco-tourism', 'Support reserve organizations', 'Reduce forest product demand', 'Share conservation success stories']
+                },
+                {
+                    id: 'snow-leopard',
+                    name: 'Snow Leopard',
+                    emoji: '❄️',
+                    status: 'VULNERABLE',
+                    location: 'Central Asia Mountains',
+                    population: '~4,080-6,590',
+                    threat: 'Poaching & climate change',
+                    conservation: 'Protected areas',
+                    description: 'Master of survival in extreme mountain environments.',
+                    detailed: 'Elusive cats adapted to high peaks. Each requires over 1,000 square km territory. Roam across 12 countries in remote terrain.',
+                    threats: ['Poaching for fur and bones', 'Livestock conflicts', 'Climate change affecting mountains', 'Prey species loss', 'Habitat degradation', 'Illegal grazing'],
+                    conservation_efforts: ['12-country protected reserves', 'Snow Leopard Trust programs', 'Community initiatives', 'Livestock insurance', 'Anti-poaching patrols', 'Scientific research'],
+                    facts: ['Cannot roar - they purr, meow, and hiss', 'Fur has 100 hairs per mm', 'Can leap 49 feet horizontally', 'Long tail helps balance and warmth', 'Found at 8,200-18,000 feet elevation'],
+                    help: ['Never buy snow leopard fur', 'Support mountain communities', 'Donate to research programs', 'Advocate for protection', 'Support climate action']
+                },
+                {
+                    id: 'african-elephant',
+                    name: 'African Elephant',
+                    emoji: '🐘',
+                    status: 'VULNERABLE',
+                    location: 'Africa - 37 countries',
+                    population: '~415,000',
+                    threat: 'Poaching for ivory',
+                    conservation: 'Anti-poaching patrols',
+                    description: 'Largest land animals, keystone species shaping ecosystems.',
+                    detailed: 'Largest African elephant weighed 30,000 lbs. Their movement creates habitats for thousands of species. Intelligent and emotional creatures.',
+                    threats: ['Poaching for ivory', 'Habitat loss to agriculture', 'Human-wildlife conflict', 'Climate change & drought', 'Population fragmentation', 'Illegal trafficking'],
+                    conservation_efforts: ['International ivory ban', 'Protected parks & reserves', 'Armed anti-poaching patrols', 'Community conservation', 'Habitat corridors', 'Alternative livelihoods'],
+                    facts: ['Remarkable memory lasting decades', '25+ different vocalizations', 'Larger ears than Asian elephants', 'Eat 440-660 lbs vegetation daily', 'Trunk has 40,000+ muscles'],
+                    help: ['Never buy ivory products', 'Support protection organizations', 'Promote wildlife tourism', 'Advocate for ivory ban enforcement', 'Support habitat protection']
+                },
+                {
+                    id: 'sumatran-orangutan',
+                    name: 'Sumatran Orangutan',
+                    emoji: '🦧',
+                    status: 'CRITICALLY ENDANGERED',
+                    location: 'Sumatra Rainforests',
+                    population: '~7,300',
+                    threat: 'Deforestation',
+                    conservation: 'Protected reserves',
+                    description: 'Highly intelligent apes losing rainforest homes to palm oil.',
+                    detailed: 'Share 97% DNA with humans. "Person of forest" in Malay. Spend entire lives in trees. Rainforest cleared faster than any large primate habitat.',
+                    threats: ['Palm oil plantations destroying habitat', 'Illegal pet trade', 'Bushmeat hunting', 'Habitat fragmentation', 'Climate change', 'Human conflicts'],
+                    conservation_efforts: ['National park protection', 'Rainforest acquisition', 'Community education', 'Rehabilitation centers', 'Sustainable palm oil', 'Deforestation reduction'],
+                    facts: ['One of four Great Ape species', 'Highly intelligent tool users', 'Build new sleeping nests nightly', 'Largest tree-dwelling animals', 'Mother cares for young 7 years'],
+                    help: ['Reduce/avoid palm oil products', 'Support rainforest protection', 'Donate to rehabilitation centers', 'Support indigenous communities', 'Advocate against deforestation']
+                },
+                {
+                    id: 'hawksbill-sea-turtle',
+                    name: 'Hawksbill Sea Turtle',
+                    emoji: '🐢',
+                    status: 'CRITICALLY ENDANGERED',
+                    location: 'Tropical oceans',
+                    population: '~23,000 nesting females',
+                    threat: 'Illegal shell trade',
+                    conservation: 'Protected nesting sites',
+                    description: 'Hunted for their shells despite international bans.',
+                    detailed: 'Named for narrow pointed beak. Live in tropical oceans except females returning to birth beaches. Important for coral reef health.',
+                    threats: ['Illegal tortoiseshell trade', 'Ocean pollution & plastic', 'Fishing net entanglement', 'Climate change & beaches', 'Coral reef loss', 'Egg poaching'],
+                    conservation_efforts: ['International trade ban', 'Marine protected areas', 'Beach patrols during nesting', 'Rescue & rehabilitation', 'Fishing gear modifications', 'Community programs'],
+                    facts: ['Eat sponges containing toxins', 'Migrate ocean basins but return to birth beaches', 'Lay 50-200 eggs per nest', 'Hatchlings avoid predators to ocean', 'Live over 50 years'],
+                    help: ['Never buy tortoiseshell jewelry', 'Reduce ocean plastic', 'Clean beaches', 'Support marine protected areas', 'Choose sustainable seafood']
+                },
+                {
+                    id: 'amur-leopard',
+                    name: 'Amur Leopard',
+                    emoji: '🐆',
+                    status: 'CRITICALLY ENDANGERED',
+                    location: 'Russia-China border',
+                    population: '~80-100',
+                    threat: 'Habitat loss & poaching',
+                    conservation: 'Protected reserves',
+                    description: 'One of world\'s rarest and most beautiful cats.',
+                    detailed: 'Adapted to temperate forests, not tropical. Larger with thicker coat than other leopards. Solitary, elusive hunters with few left.',
+                    threats: ['Habitat loss to logging', 'Poaching for fur', 'Prey species loss', 'Vehicle collisions', 'Small isolated population', 'Disease vulnerability'],
+                    conservation_efforts: ['Russia-China reserves', 'Anti-poaching enforcement', 'Habitat restoration', 'International cooperation', 'Camera trap monitoring', 'Genetic research'],
+                    facts: ['Thicker coats for cold winters', 'Square spot patterns called rosettes', 'Unique spot patterns like fingerprints', 'Live up to 15 years', 'Descended from fewer than 50 individuals'],
+                    help: ['Never buy big cat fur/parts', 'Support habitat protection', 'Donate to conservation programs', 'Advocate for road safety', 'Support sustainable forestry']
+                },
+                {
+                    id: 'bengal-tiger',
+                    name: 'Bengal Tiger',
+                    emoji: '🐯',
+                    status: 'ENDANGERED',
+                    location: 'India, Bangladesh, Nepal - Sundarbans & Tigers Reserves',
+                    population: '~2,603-3,159 individuals',
+                    threat: 'Poaching & habitat loss',
+                    conservation: 'Project Tiger initiatives',
+                    description: 'The iconic Bengal Tiger, India\'s national animal, faces threats from poaching and habitat destruction.',
+                    detailed: 'Bengal tigers are the largest tiger subspecies, weighing up to 300 kg (660 lbs). These magnificent striped cats are found primarily in India, with smaller populations in Bangladesh, Nepal, and Bhutan. They are culturally significant and have been a symbol of India\'s wildlife heritage. However, they face severe threats from illegal poaching for traditional medicine and habitat loss due to human expansion.',
+                    threats: ['Illegal poaching for fur and bones', 'Habitat loss from deforestation', 'Human-wildlife conflict', 'Loss of prey species (deer, wild boar)', 'Climate change affecting forests', 'Fragmentation of tiger populations', 'Traditional medicine demand'],
+                    conservation_efforts: ['Project Tiger - India\'s flagship conservation program', '50 Tiger Reserves across India with armed protection', 'International cooperation between countries', 'Anti-poaching patrols and enforcement', 'Habitat restoration and corridor creation', 'Community education programs', 'Compensation for livestock losses'],
+                    facts: ['Largest tiger subspecies in the world', 'Each tiger has unique stripe pattern like fingerprints', 'Can consume up to 30 kg of meat in one meal', 'Roar can be heard from 3 km away', 'Can live 15-18 years in the wild', 'Excellent swimmers, unlike most cats', 'India\'s national animal since 1973'],
+                    help: ['Support Project Tiger organization', 'Never buy products with tiger parts', 'Donate to tiger reserve protection', 'Support local community conservation initiatives', 'Avoid supporting traditional medicine using tiger products', 'Promote eco-tourism in tiger reserves', 'Advocate for stronger poaching laws']
+                }
+            ],
+            extinct: [
+                {
+                    id: 'dodo',
+                    name: 'Dodo',
+                    emoji: '🦅',
+                    status: 'EXTINCT',
+                    location: 'Island of Mauritius',
+                    population: 'EXTINCT - 1681',
+                    threat: 'Hunting & introduced species',
+                    conservation: 'None',
+                    description: 'History\'s most famous extinct bird, hunted to extinction within a century.',
+                    detailed: 'Flightless bird weighing 24 lbs. No natural predators made them fearless. Dutch sailors killed them for food. Last killed around 1681.',
+                    threats: ['Intensive hunting', 'Introduced predators', 'Habitat destruction', 'Rapid decline', 'Unable to defend/flee', 'Egg predation'],
+                    conservation_efforts: ['No conservation possible', 'Museum preservation', 'Fossil records', 'Heritage protection'],
+                    facts: ['Extinct so quickly few descriptions exist', 'Last sighting 1681', 'Only 4 stuffed specimens remain', 'Endemic to Mauritius only', 'Word from Portuguese "doudo" (fool)'],
+                    help: ['Learn from extinction', 'Support invasive species control', 'Protect island ecosystems', 'Support habitat restoration']
+                },
+                {
+                    id: 'passenger-pigeon',
+                    name: 'Passenger Pigeon',
+                    emoji: '🕊️',
+                    status: 'EXTINCT',
+                    location: 'North America',
+                    population: 'EXTINCT - 1914',
+                    threat: 'Overhunting',
+                    conservation: 'None',
+                    description: 'From billions to extinction in 50 years - humanity\'s most dramatic extinction.',
+                    detailed: 'Flocks darkened skies, took hours to pass. Single flock: 3.7 billion birds. Industrial hunting killed 100,000 daily. Last wild pigeon shot 1901, Martha died 1914.',
+                    threats: ['Industrial hunting', 'Pigeon shoots for sport', 'Habitat loss', 'Deforestation', 'Mast crop reduction', 'Below critical population'],
+                    conservation_efforts: ['No conservation', 'Martha preserved at Smithsonian', 'Symbol of human impact'],
+                    facts: ['Flocks blocked the sun', 'Branch weight broke trees', 'Martha died September 1, 1914', '100,000 birds killed per day', 'Extinction too fast for adaptation'],
+                    help: ['Learn from this extinction', 'Support hunting regulations', 'Advocate for forest conservation', 'Support sustainable wildlife use']
+                },
+                {
+                    id: 'thylacine',
+                    name: 'Thylacine (Tasmanian Tiger)',
+                    emoji: '🐯',
+                    status: 'EXTINCT',
+                    location: 'Tasmania, Australia',
+                    population: 'EXTINCT - 1936',
+                    threat: 'Persecution & hunting',
+                    conservation: 'Too late',
+                    description: 'Largest modern carnivorous marsupial, hunted for alleged livestock losses.',
+                    detailed: 'Unique marsupial with cat-like head, kangaroo tail, tiger stripes. Hunted despite often unfairly blamed for livestock losses. Benjamin died in zoo 1936.',
+                    threats: ['Livestock conflict persecution', 'Hunting bounty programs', 'Habitat loss', 'Dog competition', 'Disease', 'Captive population collapse'],
+                    conservation_efforts: ['Protected too late', 'Benjamin (last) died 1936', 'Museum specimens', 'De-extinction research'],
+                    facts: ['Opened jaws 120 degrees', 'Marsupial, related to kangaroos', 'Benjamin died September 7, 1936', 'Stiff non-bending tail', 'Closer to kangaroos than cats'],
+                    help: ['Learn about predator persecution', 'Support predator conservation', 'Advocate coexistence', 'Support de-extinction research']
+                },
+                {
+                    id: 'quagga',
+                    name: 'Quagga',
+                    emoji: '🦓',
+                    status: 'EXTINCT',
+                    location: 'South Africa',
+                    population: 'EXTINCT - 1883',
+                    threat: 'Hunting',
+                    conservation: 'De-extinction attempts',
+                    description: 'Zebra subspecies with stripes only in front, brown in back.',
+                    detailed: 'Unique - striped front, plain brown back. Hunted for skin and meat. No defenders during extinction. Last captive died Amsterdam Zoo 1883.',
+                    threats: ['Commercial skin hunting', 'Meat hunting', 'Habitat loss', 'Overhunting', 'No protection', 'Livestock competition'],
+                    conservation_efforts: ['Extinct - no conservation', 'Museum specimens', 'Quagga Project selective breeding', 'DNA available'],
+                    facts: ['Unique stripe patterns individual-distinctive', 'Last mare died 1883 Amsterdam', 'Good photographic documentation', 'Early DNA project subject', 'Quagga Project created "quagga-like" zebras'],
+                    help: ['Support zebra habitat protection', 'Advocate early protection', 'Support de-extinction research']
+                },
+                {
+                    id: 'pinta-tortoise',
+                    name: 'Pinta Island Tortoise',
+                    emoji: '🐢',
+                    status: 'FUNCTIONALLY EXTINCT',
+                    location: 'Pinta Island, Galápagos',
+                    population: 'EXTINCT in wild - 2012',
+                    threat: 'Overhunting',
+                    conservation: 'Genetic rescue planned',
+                    description: 'Lonesome George - the last known individual, symbol of extinction.',
+                    detailed: 'Last known individual, George, died June 15, 2012 at 100+. His death was international headline. Symbol of extinction limits and conservation failures.',
+                    threats: ['Overhunting for food', 'Introduced goats', 'No females for breeding', 'Geographic isolation', 'Late recognition', 'Capture too late'],
+                    conservation_efforts: ['George preserved specimen', 'Genetic rescue program', 'DNA preservation', 'Resurrection plans'],
+                    facts: ['George became extinction symbol', 'Can live 100+ years', 'Captured 1972, captive 40 years', 'Shell on display', 'DNA preserved for resurrection'],
+                    help: ['Support island conservation', 'Support Galápagos efforts', 'Support genetic rescue', 'Advocate early protection']
+                },
+                {
+                    id: 'baiji-dolphin',
+                    name: 'Baiji Dolphin',
+                    emoji: '🐬',
+                    status: 'FUNCTIONALLY EXTINCT',
+                    location: 'Yangtze River, China',
+                    population: 'EXTINCT ~2006',
+                    threat: 'River pollution',
+                    conservation: 'River restoration',
+                    description: 'First dolphin species extinct from human activity, killed by pollution.',
+                    detailed: 'Freshwater dolphin only in Yangtze, "Goddess of Yangtze." Used echolocation in murky waters. Couldn\'t survive busy industrialized river. Last seen 2002.',
+                    threats: ['River pollution', 'Boat traffic injuries', 'Fishing net entanglement', 'Food source loss', 'Dam construction', 'Rapid environmental change'],
+                    conservation_efforts: ['Functionally extinct', 'DNA samples preserved', 'River restoration begun', 'Warning symbol'],
+                    facts: ['One of two Asian freshwater dolphins', 'Last sighting 2002', '2006 expedition found none', 'Declared extinct 2007', 'Killed by pollution, not hunting'],
+                    help: ['Support river conservation', 'Reduce fossil fuels', 'Support developing nation environment', 'Protect Ganges dolphin']
+                }
+            ]
+        };
+
+        let currentCategory = '';
+        let currentDetailAnimal = null;
+
+        // Show Page Function
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+                page.classList.add('hidden');
+            });
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            const page = document.getElementById(pageName + '-page');
+            if (page) {
+                page.classList.add('active');
+                page.classList.remove('hidden');
+            }
+
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+
+            if (pageName === 'critical' || pageName === 'endangered' || pageName === 'extinct') {
+                renderAnimals(pageName);
+                currentCategory = pageName;
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        // Render Animals
+        function renderAnimals(category) {
+            const container = document.getElementById(category + '-animals');
+            container.innerHTML = '';
+
+            animals[category].forEach((animal, index) => {
+                const card = document.createElement('div');
+                card.className = 'animal-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                const image = animalImages[animal.id] || 'https://via.placeholder.com/500x400?text=' + animal.name;
+                
+                let statusClass = category === 'critical' ? '' : category === 'endangered' ? 'endangered' : 'extinct';
+
+                card.innerHTML = `
+                    <div style="position: relative; overflow: hidden;">
+                        <img src="${image}" alt="${animal.name}" class="animal-image" onerror="this.src='https://via.placeholder.com/500x400?text=${animal.name}'">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div class="animal-card-body">
+                        <h3 class="animal-name">${animal.name}</h3>
+                        <span class="status-badge ${statusClass}">${animal.status}</span>
+                        <p class="animal-description">${animal.description}</p>
+                        <div class="animal-info">
+                            <div class="info-row">
+                                <span class="info-label">👥 Population:</span>
+                                <span>${animal.population}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">⚠️ Threat:</span>
+                                <span>${animal.threat}</span>
+                            </div>
+                        </div>
+                        <button class="view-button" onclick="showDetail('${category}', '${animal.id}')">View Full Details</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Show Detail Page
+        function showDetail(category, animalId) {
+            const animal = animals[category].find(a => a.id === animalId);
+            if (!animal) return;
+
+            currentDetailAnimal = { category, animalId };
+
+            const image = animalImages[animal.id] || 'https://via.placeholder.com/1000x400?text=' + animal.name;
+
+            const detailContent = document.getElementById('detail-content');
+            detailContent.innerHTML = `
+                <div class="detail-hero">
+                    <img src="${image}" alt="${animal.name}" class="detail-hero-image" onerror="this.src='https://via.placeholder.com/1000x400?text=${animal.name}'">
+                    <div class="detail-hero-content">
+                        <div class="detail-hero-emoji">${animal.emoji}</div>
+                        <h1>${animal.name}</h1>
+                        <span class="status-badge">${animal.status}</span>
+                    </div>
+                </div>
+
+                <div class="detail-grid">
+                    <div class="detail-card">
+                        <h3>📍 Location</h3>
+                        <p>${animal.location}</p>
+                    </div>
+                    <div class="detail-card">
+                        <h3>👥 Population</h3>
+                        <p>${animal.population}</p>
+                    </div>
+                    <div class="detail-card">
+                        <h3>⚠️ Primary Threat</h3>
+                        <p>${animal.threat}</p>
+                    </div>
+                    <div class="detail-card">
+                        <h3>🛡️ Conservation</h3>
+                        <p>${animal.conservation}</p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2><i class="fas fa-book"></i> About ${animal.name}</h2>
+                    <p>${animal.detailed}</p>
+                </div>
+
+                <div class="detail-section">
+                    <h2><i class="fas fa-exclamation-circle"></i> Threats</h2>
+                    <ul>
+                        ${animal.threats.map(threat => `<li>${threat}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2><i class="fas fa-shield-alt"></i> Conservation Efforts</h2>
+                    <ul>
+                        ${animal.conservation_efforts.map(effort => `<li>${effort}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2><i class="fas fa-lightbulb"></i> Interesting Facts</h2>
+                    ${animal.facts.map(fact => `<div class="fact-box"><i class="fas fa-star"></i> ${fact}</div>`).join('')}
+                </div>
+
+                <div class="detail-section">
+                    <h2><i class="fas fa-hands-helping"></i> How You Can Help</h2>
+                    <ul>
+                        ${animal.help.map(help => `<li>${help}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+
+            document.querySelectorAll('.page').forEach(p => {
+                p.classList.remove('active');
+                p.classList.add('hidden');
+            });
+            document.getElementById('detail-page').classList.add('active');
+            document.getElementById('detail-page').classList.remove('hidden');
+
+            window.scrollTo(0, 0);
+        }
+
+        // Go Back Function
+        function goBack() {
+            if (currentCategory) {
+                document.querySelectorAll('.page').forEach(p => {
+                    p.classList.remove('active');
+                    p.classList.add('hidden');
+                });
+                document.getElementById(currentCategory + '-page').classList.add('active');
+                document.getElementById(currentCategory + '-page').classList.remove('hidden');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Initialize
+        renderAnimals('critical');
+        renderAnimals('endangered');
+        renderAnimals('extinct');
+    </script>
+</body>
+</html>
